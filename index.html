@@ -564,9 +564,90 @@
     .grid-2, .choice-grid{ grid-template-columns:1fr; }
     .page{ padding:22px 14px; }
   }
+  /* ---------- IMAGE-LED LANDING PRESENTATION ---------- */
+  #welcome-screen{
+    min-height:100svh;
+    display:flex;
+    justify-content:center;
+    align-items:flex-start;
+    padding:0;
+    background:#062b86;
+    overflow:hidden;
+    position:relative;
+  }
+  #welcome-screen::after{
+    content:"";
+    position:absolute;
+    left:50%;
+    bottom:22px;
+    width:34px;
+    height:54px;
+    border:1px solid rgba(255,255,255,.75);
+    border-radius:22px;
+    transform:translateX(-50%);
+    opacity:.8;
+    pointer-events:none;
+  }
+  #welcome-screen::before{
+    content:"";
+    position:absolute;
+    left:50%;
+    bottom:32px;
+    width:5px;
+    height:10px;
+    border-radius:10px;
+    background:#fff;
+    transform:translateX(-50%);
+    animation:scrollCue 1.8s ease-in-out infinite;
+    z-index:2;
+  }
+  .welcome-art{
+    display:block;
+    width:min(100%, 560px);
+    height:auto;
+    min-height:100svh;
+    object-fit:cover;
+    object-position:top center;
+  }
+  #auth-screen{
+    background-color:#0750cf;
+    background-image:linear-gradient(rgba(4,42,128,.16),rgba(4,42,128,.16)), url('/7db30b1a-ff2a-4550-a4d8-aaf86ef10903.jpg');
+    background-repeat:no-repeat;
+    background-position:center top;
+    background-size:min(100%, 560px) auto;
+    padding-top:clamp(340px, 54vw, 520px);
+    align-items:flex-start;
+  }
+  #auth-screen .orbit,
+  #auth-screen .school-header{display:none;}
+  #auth-screen .auth-card{
+    margin:0 auto 64px;
+    box-shadow:0 24px 60px rgba(0,24,96,.34);
+    border:1px solid rgba(255,255,255,.75);
+  }
+  @keyframes scrollCue{
+    0%,100%{transform:translate(-50%,0); opacity:.35;}
+    50%{transform:translate(-50%,10px); opacity:1;}
+  }
+  @media(max-width:640px){
+    #welcome-screen{min-height:auto;}
+    .welcome-art{width:100%; min-height:auto;}
+    #welcome-screen::after,
+    #welcome-screen::before{display:none;}
+    #auth-screen{
+      padding-top:42vh;
+      background-size:100% auto;
+    }
+    #auth-screen .auth-card{margin:0 14px 42px;}
+  }
 </style>
 </head>
 <body>
+
+<!-- ================= IMAGE LANDING ================= -->
+<section id="welcome-screen" aria-label="Giới thiệu cổng thông tin sinh viên">
+  <img class="welcome-art" src="/63316d2a-61a9-4bcc-9152-ee8b19fe2952.jpg" alt="Chào mừng đến với cổng thông tin sinh viên">
+</section>
 
 <!-- ================= AUTH SCREEN ================= -->
 <div id="auth-screen">
