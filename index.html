@@ -529,6 +529,11 @@
     display:flex; align-items:center; justify-content:center; cursor:pointer;
   }
   .schedule-nav-btn:hover{ background:#e4e9fb; }
+  .schedule-today-btn{
+    background:var(--navy); color:var(--white); border:none; border-radius:9px;
+    padding:8px 14px; font-family:inherit; font-size:13px; font-weight:700; cursor:pointer;
+  }
+  .schedule-today-btn:hover{ background:var(--navy-light); }
   .schedule-week-label{ font-weight:700; color:var(--navy); font-size:15px; min-width:170px; text-align:center; }
 
   .schedule-grid-wrap{ overflow-x:auto; }
@@ -767,11 +772,12 @@
   .grades-table th, .grades-table td{ white-space:nowrap; }
   .grades-table a{ color:var(--navy); font-weight:600; }
 
+  .semester-summary-title{ margin-top:20px; padding-top:16px; border-top:1px solid #eef0fa; color:var(--navy); font-weight:800; font-size:15px; }
   .semester-summary{
     display:grid;
     grid-template-columns:repeat(3, 1fr);
     gap:16px 24px;
-    margin-top:18px; padding-top:16px; border-top:1px solid #eef0fa;
+    margin-top:12px;
   }
   .semester-summary > div{
     display:flex; flex-direction:column; gap:4px;
@@ -849,6 +855,28 @@
   .orient-table td{ padding:10px 14px; font-size:13px; color:var(--ink); }
   .orient-empty{ text-align:center; color:#9aa3c4; font-size:13px; padding:22px 14px !important; }
   .orient-action-row{ display:flex; justify-content:flex-end; margin-top:14px; }
+
+  /* ---- Thanh toán học phí, lệ phí ---- */
+  .pay-layout{ display:grid; grid-template-columns:minmax(0, 440px); gap:20px; align-items:start; }
+  .pay-left-title{
+    color:var(--navy); font-weight:800; font-size:13px; letter-spacing:0.4px;
+    padding-bottom:10px; border-bottom:1px solid #e5e8f5; margin-bottom:8px;
+  }
+  .pay-row{ display:flex; gap:14px; padding:9px 0; font-size:13px; }
+  .pay-row span{ color:#8992bb; min-width:92px; }
+  .pay-row b{ color:var(--ink); font-weight:700; }
+  .pay-method{
+    width:100%; margin-top:16px; padding:11px 12px; border:1px solid #dde2f5; border-radius:9px;
+    font-family:inherit; font-size:13px; color:var(--ink); background:var(--white);
+  }
+  .pay-submit{
+    display:block; margin:12px 0 0 auto; background:var(--navy); color:var(--white);
+    border:none; border-radius:9px; padding:11px 18px; font-family:inherit;
+    font-size:13px; font-weight:700; cursor:pointer;
+  }
+  .pay-submit:hover{ background:var(--navy-light); }
+  .pay-msg{ font-size:12.5px; color:#d94f4f; text-align:right; margin-top:8px; min-height:16px; }
+  @media(max-width:800px){ .pay-layout{ grid-template-columns:1fr; } }
   @media(max-width:640px){ .reg-grid{ grid-template-columns:1fr; } .reg-toolbar{ flex-direction:column; align-items:stretch; } }
 </style>
 </head>
@@ -1047,7 +1075,7 @@
         </button>
       </li>
       <li class="sidebar-item">
-        <button class="sidebar-link" onclick="sidebarNav('tuition')">
+        <button class="sidebar-link" onclick="sidebarNav('payment')">
           <span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg></span>
           <span class="lbl">Thanh toán học phí, lệ phí</span>
         </button>
@@ -1421,13 +1449,6 @@
       </div>
     </div>
 
-    <!-- Tổng quan điểm tích lũy -->
-    <div class="card-panel summary-bar">
-      <div class="summary-item"><span class="s-label">Tổng số tín chỉ tích lũy</span><span class="s-value">24</span></div>
-      <div class="summary-item"><span class="s-label">Điểm trung bình tích lũy hệ 10</span><span class="s-value">7.87</span></div>
-      <div class="summary-item"><span class="s-label">Điểm trung bình tích lũy hệ 4</span><span class="s-value">3.29</span></div>
-    </div>
-
     <!-- Học kỳ 1 -->
     <div class="semester-block">
       <div class="semester-header" onclick="toggleSemester(this)">
@@ -1455,6 +1476,7 @@
               <tr><td>8</td><td>BS0.505.2</td><td>Vẽ kỹ thuật</td><td>2</td><td>1</td><td>1</td><td>8.1</td><td>3.5</td><td>B+</td><td>DAT</td><td></td><td><a href="#" onclick="return false;">Chi tiết</a></td></tr>
             </tbody>
           </table>
+          <div class="semester-summary-title">Tổng kết học kỳ</div>
           <div class="semester-summary">
             <div><span class="s-label">Tổng tín chỉ</span><span class="s-value">17</span></div>
             <div><span class="s-label">Điểm trung bình hệ 10</span><span class="s-value">7.54</span></div>
@@ -1494,13 +1516,53 @@
               <tr><td>8</td><td>BS0.104.2</td><td>Lý thuyết xác suất</td><td>2</td><td>1</td><td>1</td><td>7.9</td><td>3.3</td><td>B+</td><td>DAT</td><td></td><td><a href="#" onclick="return false;">Chi tiết</a></td></tr>
             </tbody>
           </table>
+          <div class="semester-summary-title">Tổng kết học kỳ</div>
           <div class="semester-summary">
-            <div><span class="s-label">Tổng tín chỉ</span><span class="s-value">7</span></div>
+            <div><span class="s-label">Tổng tín chỉ</span><span class="s-value">16</span></div>
             <div><span class="s-label">Điểm trung bình hệ 10</span><span class="s-value">8.23</span></div>
             <div><span class="s-label">Điểm trung bình hệ 4</span><span class="s-value">3.42</span></div>
-            <div><span class="s-label">Tổng số tín chỉ tích lũy</span><span class="s-value">24</span></div>
+            <div><span class="s-label">Tổng số tín chỉ tích lũy</span><span class="s-value">16</span></div>
             <div><span class="s-label">Điểm trung bình tích lũy hệ 10</span><span class="s-value">7.87</span></div>
             <div><span class="s-label">Điểm trung bình tích lũy hệ 4</span><span class="s-value">3.29</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Năm học 2026_2027 - Học kỳ 1 -->
+    <div class="semester-block">
+      <div class="semester-header" onclick="toggleSemester(this)">
+        <svg class="chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m6 9 6 6 6-6"/></svg>
+        Năm học 2026_2027 - Học kỳ 1
+      </div>
+      <div class="semester-body">
+        <div class="card-panel" style="overflow-x:auto;">
+          <table class="grades-table">
+            <thead>
+              <tr>
+                <th>STT</th><th>Mã học phần</th><th>Tên học phần</th><th>Số tín chỉ</th>
+                <th>Lần học</th><th>Lần thi</th><th>Điểm hệ 10</th><th>Điểm hệ 4</th>
+                <th>Điểm chữ</th><th>Đánh giá</th><th>Ghi chú</th><th>Chi tiết</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>1</td><td>PS0.003.2</td><td>Chủ nghĩa xã hội khoa học</td><td>2</td><td>1</td><td>1</td><td>8.2</td><td>3.5</td><td>B+</td><td>DAT</td><td></td><td><a href="#" onclick="return false;">Chi tiết</a></td></tr>
+              <tr><td>2</td><td>PE0.003.1</td><td>Giáo dục thể chất F3</td><td>1</td><td>1</td><td>1</td><td>8.4</td><td>3.5</td><td>B+</td><td>DAT</td><td></td><td><a href="#" onclick="return false;">Chi tiết</a></td></tr>
+              <tr><td>3</td><td>PS0.002.2</td><td>Kinh tế chính trị Mác- Lênin</td><td>2</td><td>1</td><td>1</td><td>6.8</td><td>2.5</td><td>C+</td><td>DAT</td><td></td><td><a href="#" onclick="return false;">Chi tiết</a></td></tr>
+              <tr><td>4</td><td>EE2.002.3</td><td>Điện tử tương tự</td><td>3</td><td>1</td><td>1</td><td>7.8</td><td>3</td><td>B</td><td>DAT</td><td></td><td><a href="#" onclick="return false;">Chi tiết</a></td></tr>
+              <tr><td>5</td><td>EE2.004.2</td><td>Điện tử số</td><td>2</td><td>1</td><td>1</td><td>9.1</td><td>3.8</td><td>A</td><td>DAT</td><td></td><td><a href="#" onclick="return false;">Chi tiết</a></td></tr>
+              <tr><td>6</td><td>IT0.004.2</td><td>Tin học kỹ thuật</td><td>2</td><td>1</td><td>1</td><td>7.4</td><td>3</td><td>B</td><td>DAT</td><td></td><td><a href="#" onclick="return false;">Chi tiết</a></td></tr>
+              <tr><td>7</td><td>IT1.109.3</td><td>Cấu trúc dữ liệu và giải thuật</td><td>3</td><td>1</td><td>1</td><td>7.5</td><td>3</td><td>B</td><td>DAT</td><td></td><td><a href="#" onclick="return false;">Chi tiết</a></td></tr>
+            </tbody>
+          </table>
+          <div class="semester-summary-title">Tổng kết học kỳ</div>
+          <div class="semester-summary">
+            <div><span class="s-label">Tổng tín chỉ</span><span class="s-value">15</span></div>
+            <div><span class="s-label">Điểm trung bình hệ 10</span><span class="s-value">7.78</span></div>
+            <div><span class="s-label">Điểm trung bình hệ 4</span><span class="s-value">3.11</span></div>
+            <div><span class="s-label">Tổng số tín chỉ tích lũy</span><span class="s-value">15</span></div>
+            <div><span class="s-label">Điểm trung bình tích lũy hệ 10</span><span class="s-value">7.88</span></div>
+            <div><span class="s-label">Điểm trung bình tích lũy hệ 4</span><span class="s-value">3.19</span></div>
           </div>
         </div>
       </div>
@@ -1521,6 +1583,7 @@
         <button class="schedule-nav-btn" onclick="scheduleWeekStep(1)" aria-label="Tuần sau">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="m9 18 6-6-6-6"/></svg>
         </button>
+        <button class="schedule-today-btn" onclick="scheduleGoToday()">Hôm nay</button>
       </div>
       <div class="schedule-grid-wrap">
         <div class="schedule-grid" id="schedule-grid"></div>
@@ -1715,6 +1778,27 @@
     </div>
   </section>
 
+  <!-- THANH TOÁN HỌC PHÍ, LỆ PHÍ -->
+  <section class="page hidden" id="page-payment">
+    <div class="finance-breadcrumb"><strong>Thanh toán học phí, lệ phí</strong></div>
+    <div class="pay-layout">
+      <div class="card-panel pay-left">
+        <div class="pay-left-title">THÔNG TIN CÁ NHÂN</div>
+        <div class="pay-row"><span>Họ tên:</span><b>Hoàng Trung Quốc</b></div>
+        <div class="pay-row"><span>Mã Sinh viên:</span><b>251432300</b></div>
+        <div class="pay-row"><span>Ngày sinh:</span><b>12/08/2007</b></div>
+        <div class="pay-row"><span>Lớp:</span><b>Kỹ thuật điện tử - viễn thông 2 K66</b></div>
+        <div class="pay-row"><span>Ngành:</span><b>Kỹ thuật điện tử - viễn thông</b></div>
+        <div class="pay-row"><span>Khóa:</span><b>K66</b></div>
+        <select class="pay-method" id="pay-method">
+          <option>VCB QR Code</option>
+        </select>
+        <button class="pay-submit" onclick="submitPayment()">✈ Thực hiện thanh toán</button>
+        <div class="pay-msg" id="pay-msg"></div>
+      </div>
+    </div>
+  </section>
+
   <!-- PLACEHOLDER (các mục chưa có nội dung chi tiết) -->
   <section class="page hidden" id="page-placeholder">
     <h1 id="placeholder-title">Tính năng</h1>
@@ -1897,7 +1981,7 @@
     renderHomeNews();
   }
 
-  const allPages = ['home','tuition','profile','study','materials','grades','schedule','news','regresults','orientation','placeholder'];
+  const allPages = ['home','tuition','profile','study','materials','grades','schedule','news','regresults','orientation','payment','placeholder'];
   function showPage(pageId){
     allPages.forEach(p => {
       const el = document.getElementById('page-'+p);
@@ -1908,67 +1992,92 @@
     window.scrollTo({top:0, behavior:'smooth'});
   }
 
-  /* ---------- Tra cứu lịch: dữ liệu + render lưới tuần ---------- */
-  const scheduleWeeks = [
-    {
-      label: '24 - 30 Tháng 8, 2026',
-      days: [
-        { num:24, name:'Thứ 2', today:false, events:[
-          { title:'Tin học kỹ thuật trong Điện tử- Viễn thông', start:'09:35', end:'12:00', tiet:'Tiết 4-6', sub1:'Tin học kỹ thuật trong Điện tử- Viễn thông-1-1-26(N02)', sub2:'204-A8', color:'#2b3a7a' },
-          { title:'Chủ nghĩa xã hội khoa học', start:'15:35', end:'18:00', tiet:'Tiết 10-12', sub1:'Chủ nghĩa xã hội khoa học-1-1-26(N15)', sub2:'Phòng trực tuyến', color:'#6c7fd6' }
-        ]},
-        { num:25, name:'Thứ 3', today:false, events:[
-          { title:'Kỹ thuật điện tử tương tự', start:'09:35', end:'12:00', tiet:'Tiết 4-6', sub1:'Kỹ thuật điện tử tương tự-1-1-26(N04)', sub2:'204-A8', color:'#d9601f' },
-          { title:'Anten và truyền sóng', start:'15:35', end:'18:00', tiet:'Tiết 10-12', sub1:'Anten và truyền sóng-1-1-26(N02)', sub2:'204-A8', color:'#2b3a7a' }
-        ]},
-        { num:26, name:'Thứ 4', today:false, events:[
-          { title:'Kinh tế chính trị Mác- Lênin', start:'09:35', end:'12:00', tiet:'Tiết 4-6', sub1:'Kinh tế chính trị Mác- Lênin-1-1-26(N12)', sub2:'Phòng trực tuyến', color:'#c8912b' },
-          { title:'Tín hiệu và hệ thống', start:'15:35', end:'18:00', tiet:'Tiết 10-12', sub1:'Tín hiệu và hệ thống-1-1-26(N04)', sub2:'202-A8', color:'#c8912b' }
-        ]},
-        { num:27, name:'Thứ 5', today:false, events:[
-          { title:'Kỹ thuật điện tử số', start:'07:00', end:'09:25', tiet:'Tiết 1-3', sub1:'Kỹ thuật điện tử số-1-1-26(N04)', sub2:'204-A8', color:'#d9601f' },
-          { title:'Cấu trúc dữ liệu và giải thuật', start:'09:35', end:'12:00', tiet:'Tiết 4-6', sub1:'Cấu trúc dữ liệu và giải thuật-1-1-26(N11)', sub2:'204-A8', color:'#2b3a7a' }
-        ]},
-        { num:28, name:'Thứ 6', today:false, events:[] },
-        { num:29, name:'Thứ 7', today:true, events:[
-          { title:'Giáo dục thể chất F3', start:'15:35', end:'18:00', tiet:'Tiết 10-12', sub1:'Giáo dục thể chất F3-1-1-26(N31).TH', sub2:'Ngoài trời 33', color:'#5b7fd6' }
-        ]},
-        { num:30, name:'Chủ nhật', today:false, events:[] }
-      ]
-    },
-    {
-      label: '31/8 - 06/9, 2026',
-      days: [
-        { num:31, name:'Thứ 2', today:false, events:[] },
-        { num:1, name:'Thứ 3', today:false, events:[] },
-        { num:2, name:'Thứ 4', today:false, events:[] },
-        { num:3, name:'Thứ 5', today:false, events:[
-          { title:'Kỹ thuật điện tử số', start:'07:00', end:'09:25', tiet:'Tiết 1-3', sub1:'Kỹ thuật điện tử số-1-1-26(N04)', sub2:'204-A8', color:'#2b3a7a' },
-          { title:'Cấu trúc dữ liệu và giải thuật', start:'09:35', end:'12:00', tiet:'Tiết 4-6', sub1:'Cấu trúc dữ liệu và giải thuật-1-1-26(N11)', sub2:'204-A8', color:'#c8912b' }
-        ]},
-        { num:4, name:'Thứ 6', today:false, events:[
-          { title:'Kỹ thuật điện tử tương tự', start:'07:00', end:'09:25', tiet:'Tiết 1-3', sub1:'Kỹ thuật điện tử tương tự-1-1-26(N04.BT1)', sub2:'202-A8', color:'#d9601f' }
-        ]},
-        { num:5, name:'Thứ 7', today:false, events:[] },
-        { num:6, name:'Chủ nhật', today:false, events:[] }
-      ]
-    }
+  /* ---------- Tra cứu lịch: theo ngày giờ thực, tự cập nhật ---------- */
+  // Lịch học lưu theo ngày (yyyy-mm-dd). Thêm ngày mới vào đây là tự hiện đúng tuần tương ứng.
+  const E = {
+    tinhoc:  { title:'Tin học kỹ thuật trong Điện tử- Viễn thông', sub1:'Tin học kỹ thuật trong Điện tử- Viễn thông-1-1-26(N02)', color:'#2b3a7a' },
+    cnxh:    { title:'Chủ nghĩa xã hội khoa học', sub1:'Chủ nghĩa xã hội khoa học-1-1-26(N15)', color:'#6c7fd6' },
+    tuongtu: { title:'Kỹ thuật điện tử tương tự', sub1:'Kỹ thuật điện tử tương tự-1-1-26(N04)', color:'#d9601f' },
+    anten:   { title:'Anten và truyền sóng', sub1:'Anten và truyền sóng-1-1-26(N02)', color:'#2b3a7a' },
+    ktct:    { title:'Kinh tế chính trị Mác- Lênin', sub1:'Kinh tế chính trị Mác- Lênin-1-1-26(N12)', color:'#c8912b' },
+    tinhieu: { title:'Tín hiệu và hệ thống', sub1:'Tín hiệu và hệ thống-1-1-26(N04)', color:'#c8912b' },
+    so:      { title:'Kỹ thuật điện tử số', sub1:'Kỹ thuật điện tử số-1-1-26(N04)', color:'#d9601f' },
+    ctdl:    { title:'Cấu trúc dữ liệu và giải thuật', sub1:'Cấu trúc dữ liệu và giải thuật-1-1-26(N11)', color:'#2b3a7a' },
+    gdtc:    { title:'Giáo dục thể chất F3', sub1:'Giáo dục thể chất F3-1-1-26(N31).TH', color:'#5b7fd6' }
+  };
+  function ev(base, start, end, tiet, room, extra){
+    return Object.assign({}, base, { start:start, end:end, tiet:tiet, sub2:room }, extra || {});
+  }
+  // Thời khóa biểu cố định hằng tuần (giữ nguyên các môn như cũ) - lặp lại mỗi tuần từ đầu học kỳ
+  const SCHEDULE_START = '2026-08-10';
+  const weeklyPattern = [
+    /* Thứ 2 */ [ ev(E.tinhoc,'09:35','12:00','Tiết 4-6','204-A8'), ev(E.cnxh,'15:35','18:00','Tiết 10-12','Phòng trực tuyến') ],
+    /* Thứ 3 */ [ ev(E.tuongtu,'09:35','12:00','Tiết 4-6','204-A8'), ev(E.anten,'15:35','18:00','Tiết 10-12','204-A8') ],
+    /* Thứ 4 */ [ ev(E.ktct,'09:35','12:00','Tiết 4-6','Phòng trực tuyến'), ev(E.tinhieu,'15:35','18:00','Tiết 10-12','202-A8') ],
+    /* Thứ 5 */ [ ev(E.so,'07:00','09:25','Tiết 1-3','204-A8'), ev(E.ctdl,'09:35','12:00','Tiết 4-6','204-A8') ],
+    /* Thứ 6 */ [],
+    /* Thứ 7 */ [ ev(E.gdtc,'15:35','18:00','Tiết 10-12','Ngoài trời 33') ],
+    /* CN    */ []
   ];
-  let currentScheduleWeek = 0;
+  // Tuần có lịch riêng (không theo mẫu hằng tuần): tuần 31/8 - 06/9/2026, đúng như video bạn gửi
+  const scheduleOverrideWeeks = { '2026-08-31': true };
+  const scheduleByDate = {
+    '2026-09-03': [ ev(E.so,'07:00','09:25','Tiết 1-3','204-A8',{color:'#2b3a7a'}), ev(E.ctdl,'09:35','12:00','Tiết 4-6','204-A8',{color:'#c8912b'}) ],
+    '2026-09-04': [ ev(E.tuongtu,'07:00','09:25','Tiết 1-3','202-A8',{ sub1:'Kỹ thuật điện tử tương tự-1-1-26(N04.BT1)' }) ]
+  };
+  // Tuần để trống (không có lịch học): ghi ngày Thứ 2 của tuần đó. Tuần 21/12 - 27/12/2026 để trống.
+  const scheduleEmptyWeeks = { '2026-12-21': true };
+  function getEventsFor(iso, dayIndex, weekKey){
+    if(scheduleEmptyWeeks[weekKey]) return [];
+    if(scheduleOverrideWeeks[weekKey]) return scheduleByDate[iso] || [];
+    return iso >= SCHEDULE_START ? weeklyPattern[dayIndex] : [];
+  }
 
+  const DAY_NAMES = ['Thứ 2','Thứ 3','Thứ 4','Thứ 5','Thứ 6','Thứ 7','Chủ nhật'];
+  let scheduleWeekOffset = 0;      // 0 = tuần hiện tại, -1 = tuần trước, +1 = tuần sau
+  let scheduleLastToday = '';      // để phát hiện sang ngày mới
+
+  function pad2(n){ return String(n).padStart(2,'0'); }
+  function toISO(d){ return d.getFullYear() + '-' + pad2(d.getMonth()+1) + '-' + pad2(d.getDate()); }
+  function mondayOf(d){
+    const x = new Date(d.getFullYear(), d.getMonth(), d.getDate());
+    const dow = (x.getDay() + 6) % 7;      // Thứ 2 = 0 ... Chủ nhật = 6
+    x.setDate(x.getDate() - dow);
+    return x;
+  }
+  function weekLabel(first, last){
+    if(first.getMonth() === last.getMonth()){
+      return first.getDate() + ' - ' + last.getDate() + ' Tháng ' + (last.getMonth()+1) + ', ' + last.getFullYear();
+    }
+    return first.getDate() + '/' + (first.getMonth()+1) + ' - ' + pad2(last.getDate()) + '/' + (last.getMonth()+1) + ', ' + last.getFullYear();
+  }
   function timeToMinutes(t){
     const [h,m] = t.split(':').map(Number);
     return h*60+m;
   }
 
   function renderSchedule(){
-    const week = scheduleWeeks[currentScheduleWeek];
     const gridEl = document.getElementById('schedule-grid');
+    if(!gridEl) return;
     const emptyEl = document.getElementById('schedule-empty');
-    document.getElementById('schedule-week-label').textContent = week.label;
+    const now = new Date();
+    const todayISO = toISO(now);
+    scheduleLastToday = todayISO;
 
-    const hasAnyEvent = week.days.some(d => d.events.length > 0);
+    const monday = mondayOf(now);
+    monday.setDate(monday.getDate() + scheduleWeekOffset * 7);
+    const weekKey = toISO(monday);
+    const days = [];
+    for(let i = 0; i < 7; i++){
+      const d = new Date(monday.getFullYear(), monday.getMonth(), monday.getDate() + i);
+      const iso = toISO(d);
+      days.push({ date:d, iso:iso, num:d.getDate(), name:DAY_NAMES[i], today:iso === todayISO, events:getEventsFor(iso, i, weekKey) });
+    }
+    document.getElementById('schedule-week-label').textContent = weekLabel(days[0].date, days[6].date);
+
+    const hasAnyEvent = days.some(d => d.events.length > 0);
     if(!hasAnyEvent){
+      gridEl.innerHTML = '';
       gridEl.classList.add('hidden');
       emptyEl.classList.remove('hidden');
       return;
@@ -1976,28 +2085,23 @@
     gridEl.classList.remove('hidden');
     emptyEl.classList.add('hidden');
 
-    const DAY_START = 7 * 60;   // 7:00
-    const DAY_END = 19 * 60;    // 19:00
-    const SLOT_MIN = 30;        // mỗi hàng lưới = 30 phút
+    const DAY_START = 7 * 60;
+    const DAY_END = 19 * 60;
+    const SLOT_MIN = 30;
     const totalSlots = (DAY_END - DAY_START) / SLOT_MIN;
 
     gridEl.style.gridTemplateRows = `44px repeat(${totalSlots}, 26px)`;
-    let html = '';
-
-    // Header hàng ngày
-    html += `<div class="sch-daycell" style="grid-column:1; grid-row:1;"></div>`;
-    week.days.forEach((d, i) => {
+    let html = `<div class="sch-daycell" style="grid-column:1; grid-row:1;"></div>`;
+    days.forEach((d, i) => {
       html += `<div class="sch-daycell${d.today?' today':''}" style="grid-column:${i+2}; grid-row:1;">
         <div class="d-num">${d.num}</div><div class="d-name">${d.name}</div>
       </div>`;
     });
 
-    // Nhãn giờ + đường kẻ lưới nền
     for(let s = 0; s < totalSlots; s++){
       const rowIdx = s + 2;
       const minutesFromStart = s * SLOT_MIN;
-      const isFullHour = minutesFromStart % 60 === 0;
-      if(isFullHour){
+      if(minutesFromStart % 60 === 0){
         const hour = Math.floor((DAY_START + minutesFromStart) / 60);
         html += `<div class="sch-time-label" style="grid-row:${rowIdx} / span 2;">${hour}:00</div>`;
       }
@@ -2006,33 +2110,46 @@
       }
     }
 
-    // Sự kiện
-    week.days.forEach((d, i) => {
-      d.events.forEach(ev => {
-        const startMin = timeToMinutes(ev.start) - DAY_START;
-        const endMin = timeToMinutes(ev.end) - DAY_START;
+    days.forEach((d, i) => {
+      d.events.forEach(e => {
+        const startMin = timeToMinutes(e.start) - DAY_START;
+        const endMin = timeToMinutes(e.end) - DAY_START;
         const rowStart = Math.floor(startMin / SLOT_MIN) + 2;
         const rowEnd = Math.ceil(endMin / SLOT_MIN) + 2;
-        html += `<div class="sch-event" style="grid-column:${i+2}; grid-row:${rowStart} / ${rowEnd}; background:${ev.color};">
-          <div class="e-title">${ev.title}</div>
-          <div class="e-time">${ev.start} - ${ev.end} (${ev.tiet})</div>
-          <div class="e-sub">${ev.sub1}</div>
-          <div class="e-sub">${ev.sub2}</div>
+        html += `<div class="sch-event" style="grid-column:${i+2}; grid-row:${rowStart} / ${rowEnd}; background:${e.color};">
+          <div class="e-title">${e.title}</div>
+          <div class="e-time">${e.start} - ${e.end} (${e.tiet})</div>
+          <div class="e-sub">${e.sub1}</div>
+          <div class="e-sub">${e.sub2}</div>
         </div>`;
       });
     });
-
     gridEl.innerHTML = html;
   }
 
   function scheduleWeekStep(dir){
-    const next = currentScheduleWeek + dir;
-    if(next < 0 || next >= scheduleWeeks.length) return;
-    currentScheduleWeek = next;
+    scheduleWeekOffset += dir;
+    renderSchedule();
+  }
+  function scheduleGoToday(){
+    scheduleWeekOffset = 0;
     renderSchedule();
   }
 
   document.addEventListener('DOMContentLoaded', renderSchedule);
+  // Tự cập nhật: khi sang ngày mới (kể cả để trang mở qua đêm) thì quay về tuần hiện tại và tô đúng ngày hôm nay
+  setInterval(function(){
+    if(toISO(new Date()) !== scheduleLastToday){
+      scheduleWeekOffset = 0;
+      renderSchedule();
+    }
+  }, 30000);
+  document.addEventListener('visibilitychange', function(){
+    if(!document.hidden && toISO(new Date()) !== scheduleLastToday){
+      scheduleWeekOffset = 0;
+      renderSchedule();
+    }
+  });
 
   /* ---------- Tra cứu kết quả đăng ký ---------- */
   const regCourses = [
@@ -2105,6 +2222,11 @@
     grid.innerHTML = html;
   }
   document.addEventListener('DOMContentLoaded', renderRegResults);
+
+  /* ---------- Thanh toán học phí, lệ phí ---------- */
+  function submitPayment(){
+    document.getElementById('pay-msg').textContent = 'Hiện chưa có khoản thu nào cần thanh toán.';
+  }
 
   function goPlaceholder(title){
     document.getElementById('placeholder-title').textContent = title;
